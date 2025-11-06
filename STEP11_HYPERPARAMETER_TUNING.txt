@@ -1,0 +1,181 @@
+================================================================================
+STEP 11: HYPERPARAMETER-TUNING - SCHNELLREFERENZ
+================================================================================
+
+DURCHGEFÜHRTE EXPERIMENTE:
+--------------------------
+1. Batch Size: 8, 16, 32, 64, 128
+2. Neuron Count: [32,16], [64,32], [128,64,32], [256,128,64]
+3. Learning Rate: 0.0001, 0.001, 0.01, 0.1
+
+
+================================================================================
+ERGEBNISSE (werden beim Ausführen aktualisiert)
+================================================================================
+
+EXPERIMENT 1: BATCH SIZE
+-------------------------
+Batch Size   8: __.__%
+Batch Size  16: __.__%
+Batch Size  32: __.__%  ← Standard
+Batch Size  64: __.__%
+Batch Size 128: __.__%
+
+Bester: ___
+
+
+EXPERIMENT 2: ANZAHL NEURONEN
+------------------------------
+Klein [32,16]:          __.__ % | Overfitting: _.__ %
+Mittel [64,32]:         __.__ % | Overfitting: _.__ %  ← Standard
+Groß [128,64,32]:       __.__ % | Overfitting: _.__ %
+Sehr groß [256,128,64]: __.__ % | Overfitting: _.__ %
+
+Bester: ___
+
+
+EXPERIMENT 3: LEARNING RATE
+----------------------------
+LR 0.0001: __.__%  (Zu langsam?)
+LR 0.001:  __.__%  ← Adam Standard
+LR 0.01:   __.__%  ← Unsere optimale
+LR 0.1:    __.__%  (Zu groß?)
+
+Bester: ___
+
+
+================================================================================
+QUICK REFERENCE: HYPERPARAMETER-WAHL
+================================================================================
+
+BATCH SIZE:
+-----------
+Klein (8-16):   Bessere Generalisierung, langsamer
+Mittel (32-64): ⭐ EMPFOHLEN - Gute Balance
+Groß (128+):    Schneller, schlechtere Generalisierung
+
+
+ANZAHL NEURONEN:
+----------------
+Zu wenig:  Underfitting (lernt nicht genug)
+Optimal:   ⭐ [64,32] für einfache Probleme
+           ⭐ [128,64,32] für komplexere Probleme
+Zu viel:   Overfitting (lernt zu viel Rauschen)
+
+
+LEARNING RATE:
+--------------
+0.0001:  Zu langsam für 30-50 Epochs
+0.001:   ⭐ STANDARD für Adam
+0.01:    ⭐ OFT BESSER bei unserem Problem
+0.1:     Meist zu groß (instabil)
+
+
+================================================================================
+TUNING CHECKLISTE
+================================================================================
+
+□ 1. Start mit Defaults:
+     Adam (LR=0.001), Batch=32, [64,32] Neuronen
+
+□ 2. Wenn Accuracy niedrig:
+     → Erhöhe Learning Rate auf 0.01
+     → Füge mehr Neuronen hinzu
+     → Trainiere mehr Epochs
+
+□ 3. Wenn Overfitting (Train >> Val):
+     → Reduziere Neuronen
+     → Füge Dropout hinzu
+     → Erhöhe Batch Size
+
+□ 4. Wenn Training instabil (Loss springt):
+     → Reduziere Learning Rate
+     → Erhöhe Batch Size
+     → Nutze Gradient Clipping
+
+□ 5. Wenn Training zu langsam:
+     → Erhöhe Batch Size
+     → Erhöhe Learning Rate vorsichtig
+     → Nutze GPU
+
+
+================================================================================
+HÄUFIGE PROBLEME & LÖSUNGEN
+================================================================================
+
+PROBLEM: Accuracy steigt nicht über 50%
+LÖSUNG:
+- Falsche Loss Function? (binary_crossentropy für Binary!)
+- Zu kleine Learning Rate? (Erhöhe auf 0.01)
+- Dataset zu schwer? (Prüfe Datenqualität)
+
+PROBLEM: Training Acc hoch, Validation Acc niedrig (Overfitting)
+LÖSUNG:
+- Weniger Neuronen
+- Dropout hinzufügen (0.2-0.3)
+- Mehr Trainingsdaten
+- Early Stopping
+
+PROBLEM: Loss = NaN
+LÖSUNG:
+- Learning Rate ZU GROß! (Reduziere auf 0.001)
+- Gradient Explosion (Gradient Clipping)
+- Numerische Instabilität (Batch Normalization)
+
+PROBLEM: Training sehr langsam
+LÖSUNG:
+- Größere Batch Size (64-128)
+- Weniger Neuronen
+- Weniger Epochs (mit Early Stopping)
+
+
+================================================================================
+ERWARTETE PERFORMANCE-BEREICHE
+================================================================================
+
+Für unser Churn-Prediction Problem:
+
+MIT DEFAULT SETTINGS:
+Optimizer: Adam (LR=0.001)
+Batch Size: 32
+Neuronen: [64,32]
+→ Erwartung: 78-80% Validation Accuracy
+
+MIT OPTIMIERTEN SETTINGS:
+Optimizer: Adam (LR=0.01) oder RMSprop
+Batch Size: 32-64
+Neuronen: [128,64,32]
+→ Erwartung: 82-84% Validation Accuracy
+
+MIT PERFEKTEN SETTINGS:
++ Learning Rate Schedule
++ Dropout (0.2)
++ Mehr Epochs (100-150)
++ Ensemble von 3-5 Modellen
+→ Maximum: 85-87% Validation Accuracy
+
+
+================================================================================
+NÄCHSTE SCHRITTE
+================================================================================
+
+Du hast jetzt gelernt:
+✓ Wie man systematisch Hyperparameter testet
+✓ Wie man Batch Size, Neuronen und Learning Rate wählt
+✓ Wie man Overfitting erkennt und vermeidet
+✓ Wie man Ergebnisse visualisiert und analysiert
+
+WEITERFÜHRENDE THEMEN:
+- Learning Rate Schedules (Cosine Annealing, Step Decay)
+- Advanced Architectures (Residual Connections, Attention)
+- Regularization Techniques (Dropout, L2, Batch Normalization)
+- Ensemble Methods (Bagging, Boosting, Stacking)
+- AutoML (Optuna, Keras Tuner, Auto-sklearn)
+
+
+🎯 WICHTIGSTE LEKTION:
+Es gibt keine "magischen" Hyperparameter!
+Experimentieren und Verstehen sind der Schlüssel zum Erfolg!
+
+================================================================================
+
